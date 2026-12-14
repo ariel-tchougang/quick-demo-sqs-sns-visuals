@@ -21,6 +21,7 @@ d’avoine ou les filtres au moment précis où vous en parlez.
 | La file des commandes (SQS) | Le haut-parleur (SNS) |
 |---|---|
 | ![Scène SQS](docs/sqs-scene.png) | ![Scène SNS](docs/sns-scene.png) |
+| ![Scène SQS, mode nuit](docs/sqs-scene-dark.png) | ![Scène SNS, mode nuit](docs/sns-scene-dark.png) |
 
 ---
 
@@ -37,11 +38,14 @@ Adresses utiles (à ajouter à l’URL de la page) :
 |---|---|
 | `#sqs` / `#sns` | directement une scène |
 | `?lang=fr` / `?lang=en` | la page en français ou en anglais (le bouton en haut à droite bascule aussi) |
+| `?theme=dark` / `?theme=light` | le mode nuit ou jour, sans le retenir (pour des captures) |
 | `#sqs?auto=1` | la scène SQS qui joue toute seule, en boucle (écran d’attente avant une session) |
 | `#sns?auto=1&mode=filter` | la scène SNS qui publie toute seule ; `mode` vaut `fanout`, `filter` ou `topics` |
 
-La page suit le thème clair/sombre du système et le réglage *réduire les animations* : dans ce cas,
-les éléments changent de place sans traverser l’écran.
+La page démarre dans le thème clair ou sombre du système. Le bouton 🌙/☀️ en haut à droite bascule
+entre le mode jour (salle lumineuse, projecteur faible) et le mode nuit, et retient le choix. La page
+suit aussi le réglage *réduire les animations* : dans ce cas, les éléments changent de place sans
+traverser l’écran.
 
 ---
 
@@ -180,7 +184,7 @@ quick-demo-sqs-sns-visuals/
 │   ├── ui-sns.js       scène 2
 │   └── app.js          navigation, langue, habillage de la page
 ├── tests/              tests des simulations et de la politique de scaling
-└── docs/               captures d’écran pour ce README
+└── docs/               captures d’écran pour ce README (jour et nuit)
 ```
 
 Les simulations sont du JavaScript pur, indépendant de la page : leur comportement est testé à part.

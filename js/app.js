@@ -6,6 +6,7 @@
   const I = C.i18n;
   const el = C.ui.el;
   const STORAGE_KEY = 'coffeeShop.lang';
+  const THEME_KEY = 'coffeeShop.theme';
 
   // Options can sit in the query string or after the hash: index.html#sqs?auto=1
   function params() {
@@ -24,6 +25,21 @@
       if (saved) return saved;
     } catch (e) { /* storage unavailable: fall back to the browser language */ }
     return (root.navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  }
+
+  function isDark() { return document.documentElement.dataset.theme === 'dark'; }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { root.localStorage.setItem(THEME_KEY, theme); } catch (e) { /* not persisted, that is fine */ }
+  }
+
+  function paintThemeButton() {
+    const b = document.getElementById('theme');
+    const label = I.t(isDark() ? 'themeToLight' : 'themeToDark');
+    b.textContent = isDark() ? '☀️' : '🌙';
+    b.title = label;
+    b.setAttribute('aria-label', label);
   }
 
   function saveLang(lang) {
@@ -67,6 +83,7 @@
       else a.removeAttribute('aria-current');
     });
     document.getElementById('lang').textContent = I.t('language');
+    paintThemeButton();
     const titles = { home: I.t('appTitle'), sqs: I.t('sqsTitle'), sns: I.t('snsTitle') };
     document.title = titles[name] + ' · ' + I.t('appTitle');
   }
@@ -86,6 +103,11 @@
     document.getElementById('lang').addEventListener('click', () => {
       saveLang(I.setLang(I.getLang() === 'fr' ? 'en' : 'fr'));
       show();
+    });
+    document.getElementById('theme').addEventListener('click', () => {
+      setTheme(isDark() ? 'light' : 'dark');
+      paintThemeButton();
+      if (current && current.themeChanged) current.themeChanged();
     });
     root.addEventListener('hashchange', show);
     show();

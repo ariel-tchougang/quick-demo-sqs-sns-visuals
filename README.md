@@ -21,6 +21,7 @@ of oat milk or switch on filters at the exact moment you are talking about them.
 | The order line (SQS) | The loudspeaker (SNS) |
 |---|---|
 | ![SQS scene](docs/sqs-scene.png) | ![SNS scene](docs/sns-scene.png) |
+| ![SQS scene, night mode](docs/sqs-scene-dark.png) | ![SNS scene, night mode](docs/sns-scene-dark.png) |
 
 ---
 
@@ -36,11 +37,14 @@ Useful addresses (append to the page URL):
 |---|---|
 | `#sqs` / `#sns` | a scene directly |
 | `?lang=fr` / `?lang=en` | the page in French or English (the button in the top right toggles it too) |
+| `?theme=dark` / `?theme=light` | night or day mode, without remembering it (for screenshots) |
 | `#sqs?auto=1` | the SQS scene playing on its own, in a loop (a waiting screen before a session) |
 | `#sns?auto=1&mode=filter` | the SNS scene publishing on its own; `mode` is `fanout`, `filter` or `topics` |
 
-The page follows the system light/dark theme and the *reduce motion* setting: with reduced
-motion, things change place without travelling across the screen.
+The page starts in the system's light or dark theme. The 🌙/☀️ button in the top right switches
+between day mode (bright rooms, weak projectors) and night mode, and remembers the choice. The
+page also follows the *reduce motion* setting: with reduced motion, things change place without
+travelling across the screen.
 
 ---
 
@@ -179,7 +183,7 @@ quick-demo-sqs-sns-visuals/
 │   ├── ui-sns.js       scene 2
 │   └── app.js          routing, language, page chrome
 ├── tests/              tests of the simulations and of the scaling policy
-└── docs/               screenshots for this README
+└── docs/               screenshots for this README (day and night)
 ```
 
 The simulations are plain JavaScript with no dependency on the page, so their behaviour is tested
