@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Coffee Shop: Amazon SQS and Amazon SNS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="banner" role="note"><span data-i18n="banner"></span></div>
+  <header class="top">
+    <a class="brand" href="#home"><span aria-hidden="true">☕</span> <span data-i18n="appTitle"></span></a>
+    <nav aria-label="Scenes">
+      <a href="#home" data-view="home" data-i18n="home"></a>
+      <a href="#sqs" data-view="sqs">Amazon SQS</a>
+      <a href="#sns" data-view="sns">Amazon SNS</a>
+    </nav>
+    <button id="lang" class="btn ghost" type="button"></button>
+  </header>
+  <main id="view"></main>
+
+  <!-- Classic scripts, no build step: the page also works when opened straight from disk. -->
+  <script src="js/i18n.js"></script>
+  <script src="js/autoscaler.js"></script>
+  <script src="js/sim-sqs.js"></script>
+  <script src="js/sim-sns.js"></script>
+  <script src="js/ui-common.js"></script>
+  <script src="js/ui-sqs.js"></script>
+  <script src="js/ui-sns.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
