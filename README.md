@@ -2,6 +2,8 @@
 
 *Version française : [README-fr.md](./README-fr.md)*
 
+**Online:** <https://ariel-tchougang.github.io/quick-demo-sqs-sns-visuals/> (GitHub Pages, the same page; it still works offline from a copy).
+
 An animated web page that explains **message queues (Amazon SQS)** and **publish/subscribe
 (Amazon SNS)** with a coffee shop. Registers drop orders into a line that baristas work through.
 A loudspeaker announces coupons, coffee trivia and new products to whoever subscribed.

@@ -2,6 +2,8 @@
 
 *English version: [README.md](./README.md)*
 
+**En ligne :** <https://ariel-tchougang.github.io/quick-demo-sqs-sns-visuals/?lang=fr> (GitHub Pages, la même page ; une copie locale marche aussi hors ligne).
+
 Une page web animée qui explique les **files de messages (Amazon SQS)** et la
 **publication/abonnement (Amazon SNS)** avec un café. Les caisses déposent les commandes dans une
 file que les baristas traitent. Un haut-parleur annonce coupons, anecdotes et nouveaux produits à
